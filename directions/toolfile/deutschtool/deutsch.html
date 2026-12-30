@@ -1,74 +1,64 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <title>deutsch学习</title>
-    <style>
-        body {
-            width:100%;
-            height: 100%;
-            margin:0;
-            padding:0;
-            background-color: #ffffff;
-        }
-        .main-container {
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-        }
-       .navbar {
-            height: 20px;
-            background-color: #333;
-            color: #fff;
-            display: flex;
-            padding: 20px;
-        }
-       .tools-container {
-            flex: 1;
-            display: flex;
-            flex-wrap: wrap; /* 允许换行 */
-            justify-content: center; /* 中心对齐 */
-            align-items: flex-start; /* 上对齐 */
-        }
-        .tool-card {
-            flex: 1 1 calc(33.33% - 20px); /* 基于容器宽度的三列布局，减去间距 */
-            margin: 10px; /* 每个卡片的间距 */
-            background-color: #fefefe; /* 卡片背景颜色 */
-            border: 1px solid #ccc; /* 边框 */
-            border-radius: 8px; /* 边角圆滑 */
-            padding: 20px; /* 内边距 */
-            text-align: center; /* 中心对齐文本 */
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* 投影效果 */
-        }
-        .home-btn {
-            color: #fefefe;
-            text-decoration: none;
-            margin-left: auto;
-            cursor: pointer;
-            transition: transform 0.3s;
-        }
-        .home-btn:hover {
-            color: #99cf97;
-        }
-        .home-btn:active {
-            transform: translateY(3px);
-            color:#4bb247;
-        }
-    </style>
-</head>
-<body>
-    <div class="main-container">
-        <div class="navbar">
-            <a>GleanBear 网站建设日志</a>
-            <a href="../../tools.html" class="home-btn">小工具集</a>
-            <a href="../../../index.html" class="home-btn">GleanBear'home</a>
-        </div>
-        <div class="tools-container">
-            <div class="tool-card">
-                <a href="deutschword.html">背单词</a>
-            </div>
-            <div class="tool-card">句子</div>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>德语学习 · 拾荒熊 GleanBear</title>
+  <link rel="stylesheet" href="../../../assets/site.css">
+  <script src="../../../assets/site.js" defer></script>
 
-        </div>
+  <link rel="stylesheet" href="deutsch.css">
+  <script defer src="vocabulary.js"></script>
+  <script defer src="study.js"></script>
+  <script defer src="dashboard.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header><div class="wrap bar">
+    <a class="brand" href="../../../index.html">GleanBear</a>
+    <nav aria-label="主导航"><a href="../../../index.html">首页</a><a href="../../../directions/log.html">技术日志</a><a href="../../../directions/note.html">学习笔记</a><a href="../../../directions/gallery.html">画廊</a><a href="../../../directions/tools.html" aria-current="page">小工具</a></nav>
+    <div class="actions">
+      <button class="icon open-search" aria-label="搜索文章" title="搜索文章">搜索</button>
+      <button class="icon theme">深色</button>
     </div>
+  </div></header>
+  <dialog aria-label="搜索文章">
+    <form action="../../../index.html#posts" role="search">
+      <input name="q" type="search" aria-label="文章关键词" placeholder="搜索标题、分类或简介" autocomplete="off" autofocus>
+      <button class="primary">搜索</button>
+      <button type="button" class="icon close" aria-label="关闭搜索">关闭</button>
+    </form>
+  </dialog>
+  <main id="main" class="wrap german">
+    <div class="section-top between">
+      <h1>德语学习</h1><a class="text-link" href="../../notefile/note3_1.html">德语笔记 →</a>
+    </div>
+    <div class="tabs" aria-label="德语学习栏目">
+      <a href="#today">今日学习</a><a href="#library">词库</a><a href="#errors">错题本</a><a href="#history">统计</a><a href="#backup">备份</a>
+    </div>
+    <p id="notice" role="status" hidden></p>
+    <div id="view"><p>正在读取本机词库…</p></div>
+    <noscript>请启用 JavaScript 以读取词库和练习记录。</noscript>
+    <dialog id="editor" aria-labelledby="edit-title">
+      <form id="term-form">
+        <div class="between"><h2 id="edit-title">添加词条</h2><button type="button" data-action="cancel">关闭</button></div>
+        <input type="hidden" name="id">
+        <label>德语词头或短语<input name="de" required maxlength="160" lang="de" placeholder="Studiengang"></label>
+        <div class="field-pair">
+          <label>单数冠词<select name="article"><option value="">不出冠词题</option><option>der</option><option>die</option><option>das</option></select></label>
+          <label>复数形式<input name="plural" lang="de" maxlength="160" placeholder="Studiengänge"></label>
+        </div>
+        <label>中文释义<input name="zh" required maxlength="250"></label>
+        <label>英文提示（选填）<input name="en" maxlength="250"></label>
+        <label>分组<input name="group" required maxlength="60" list="groups"><datalist id="groups"></datalist></label>
+        <label>例句（选填）<input name="example" lang="de" maxlength="450"></label>
+        <label>来源（选填）<input name="source" maxlength="350"></label>
+        <p class="subtle">可直接输入带冠词的单个名词。短语和复数词请留空冠词。</p>
+        <p id="edit-error" role="alert"></p>
+        <button class="primary" type="submit">保存词条</button>
+      </form>
+    </dialog>
+  </main>
+  <footer class="wrap"><span>© GleanBear · 拾荒熊</span><a href="#top">回到顶部</a></footer>
 </body>
+</html>

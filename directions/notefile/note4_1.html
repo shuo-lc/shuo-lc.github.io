@@ -1,194 +1,47 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <title>笔记</title>
-    <style>
-        body {
-            width:100%;
-            height: 100%;
-            margin:0;
-            padding:0;
-            background-color: #ffffff;
-        }
-        .main-container {
-            display: grid;
-            grid-template-columns: 220px 1fr; 
-            grid-template-rows: 60px 1fr; 
-            height: 100vh;
-        }
-        .navbar {
-            grid-column: 1 / -1;
-            background-color: #333333;
-            display: flex;
-            padding: 20px;
-            color: #fefefe;
-        }
-        .sidebar {
-            background-color: #505050;
-        }
-        .main-content {
-            background-color: #c0cdc1;
-        }
-        .home-btn {
-            color: #fefefe;
-            text-decoration: none;
-            margin-left: auto;
-            cursor: pointer;
-            transition: transform 0.3s;
-        }
-        .home-btn:hover {
-            color: #99cf97;
-        }
-        .home-btn:active {
-            transform: translateY(3px);
-            color:#4bb247;
-        }
-        .sidebar ul {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-        .sidebar li {
-            margin: 10px;
-        }
-        .sidebar p {
-            margin: 0;
-            padding: 10px;
-            color: #fefefe;
-            font-weight: bold;
-        }
-        .sidebar ul ul {
-            margin-left: 20px;
-        }
-        .sidebar a {
-            color: #fefefe;
-            text-decoration: none;
-            transition: background-color 0.3s;
-        }
-        .sidebar a:hover {
-            color: #4bb247;
-        }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2024 年随笔 · 拾荒熊 GleanBear</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../assets/site.js" defer></script>
 
-        .collapsible-list {
-            list-style-type: none;
-            padding: 0;
-        }
-
-        .collapsible-list li {
-            margin: 5px 0;
-            border-radius: 5px;
-        }
-
-        .header {
-            padding-left: 30px;
-            cursor: pointer; 
-            transition: background-color 0.3s;
-            position: relative;
-        }
-        .icon {
-            display: inline-block;
-            margin-right: 10px; /* 图标与文字之间的间距 */
-            transition: transform 0.3s; /* 添加平滑过渡效果 */
-        }
-
-        .header:hover .icon {
-            transform: rotate(90deg); /* 展开时旋转图标 */
-            color:#4bb247;
-        }
-
-        .header:hover {
-            color:#4bb247;
-        }
-
-        .content {
-            padding-left: 50px;
-            display: none; 
-        }
-        h1{
-            color:#3a3a3a;
-            text-align:center;
-        }
-        .date{
-            color:#353535;
-            text-align:right;
-            padding: 20px;
-        }
-        .main{
-            text-align:justify;
-            padding: 20px;
-        }
-        </style>
 </head>
-<body>
-    <div class="main-container">
-        <div class="navbar">
-            <a>GleanBear 笔记</a>
-            <a href="../../index.html" class="home-btn">GleanBear'home</a>
-        </div>
-        <div class = "sidebar">
-            <ul>
-                <li><a style = "font-weight: bold; padding: 10px; " href = "../note.html">概览</a></li>
-                <li>
-                    <p>德硕cs</p>
-                    <ul>
-                        <li><a href="note1_1.html" >学校</a></li>
-                    </ul>
-                </li>
-                <li>
-                    <p>浙传数技本科</p>
-                    <ul>
-                    </ul>
-                </li>
-                <li>
-                    <p>其他</p>
-                    <ul>
-                        <li><a href="note3_1.html" >德语</a></li>
-                    </ul>
-                </li>
-                <li>
-                    <p>随笔</p>
-                    <ul>
-                        <li><a href="notefile/note4_1.html" style="color: #4bb247">2024</a></li>
-                    </ul>
-                </li>
-            </ul>
-        </div>
-        <div class = "main-content">
-            <div class = "title">
-                <h1>2024随笔</h1>
-                <p class = "date">2024.10.16-2024.12.31</p>
-            </div>
-            <div class = "catalog">
-                <ul class="collapsible-list">
-                    <li>
-                        <div class = "header"><span class="icon">▶</span>目录</div>
-                        <div class = "content">
-                            <ul class="collapsible-list">
-                                <li>
-                                    <div class = "header"><span class="icon">▶</span>2024.10</div>
-                                </li>
-                                <li>
-                                    <div class = "header"><span class="icon">▶</span>2024.11</div>
-                                </li>
-                                <li>
-                                    <div class = "header"><span class="icon">▶</span>2024.12</div>
-                                </li>
-                            </ul>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-            <script src="../logfile/catalog.js"></script>
-            <div class = "">
-                <div class = "2024.10">
-                    <h2>2024.10</h2>
-                    <div class = "">
-                        <h3>10.16</h3>
-                        
-                    </div>
-                </div>
-            </div>
-        </div>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header><div class="wrap bar">
+    <a class="brand" href="../../index.html">GleanBear</a>
+    <nav aria-label="主导航"><a href="../../index.html">首页</a><a href="../../directions/log.html">技术日志</a><a href="../../directions/note.html" aria-current="page">学习笔记</a><a href="../../directions/gallery.html">画廊</a><a href="../../directions/tools.html">小工具</a></nav>
+    <div class="actions">
+      <button class="icon open-search" aria-label="搜索文章" title="搜索文章">搜索</button>
+      <button class="icon theme">深色</button>
     </div>
+  </div></header>
+  <dialog aria-label="搜索文章">
+    <form action="../../index.html#posts" role="search">
+      <input name="q" type="search" aria-label="文章关键词" placeholder="搜索标题、分类或简介" autocomplete="off" autofocus>
+      <button class="primary">搜索</button>
+      <button type="button" class="icon close" aria-label="关闭搜索">关闭</button>
+    </form>
+  </dialog>
+  <main id="main" class="wrap">
+    <div class="reading">
+      <article>
+        <a class="back" href="../note.html">← 学习笔记</a>
+        <h1>2024 年随笔</h1>
+        <time datetime="2024-10-16">2024.10.16 – 2024.12.31</time>
+        <details class="contents" open><summary>本文目录</summary><a href="#part-1">2024 年 10 月</a><a href="#part-2">2024 年 11 月</a><a href="#part-3">2024 年 12 月</a></details>
+        <h2 id="part-1">2024 年 10 月</h2>
+        <h3>10 月 16 日</h3>
+        <p>还没有写下正文。</p>
+        <h2 id="part-2">2024 年 11 月</h2>
+        <p>暂无随笔。</p>
+        <h2 id="part-3">2024 年 12 月</h2>
+        <p>暂无随笔。</p>
+      </article>
+    </div>
+  </main>
+  <footer class="wrap"><span>© GleanBear · 拾荒熊</span><a href="#top">回到顶部</a></footer>
 </body>
+</html>

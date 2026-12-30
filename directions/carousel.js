@@ -1,25 +1,28 @@
-const images = document.querySelectorAll('.carousel-images img');
-const nextBtn = document.getElementById('nextBtn');
-const prevBtn = document.getElementById('prevBtn');
-let currentIndex = 0;
-
-function updateCarousel() {
-    images.forEach((img, index) => {
-        img.style.display = (index === currentIndex) ? 'block' : 'none';
-    });
-    const offset = -currentIndex * 1; // 每张图片的宽度
-    document.querySelector('.carousel-images').style.transform = `translateX(${offset}px)`;
+const viewer = document.querySelector('.viewer');
+const photos = [...document.querySelectorAll('.gallery a')];
+const photo = viewer.querySelector('img');
+const caption = viewer.querySelector('span');
+let position = 0;
+function showPhoto(index) {
+  position = (index + photos.length) % photos.length;
+  const source = photos[position].querySelector('img');
+  photo.src = source.src;
+  photo.alt = source.alt;
+  caption.textContent = photos[position].nextElementSibling.textContent + ' · ' + (position + 1) + ' / ' + photos.length;
 }
-
-nextBtn.addEventListener('click', () => {
-    currentIndex = (currentIndex + 1) % images.length; // 循环到下一张
-    updateCarousel();
+photos.forEach((link, i) => link.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  showPhoto(i);
+  viewer.showModal();
+}));
+viewer.querySelector('.previous').onclick = () => showPhoto(position - 1);
+viewer.querySelector('.next').onclick = () => showPhoto(position + 1);
+viewer.querySelector('.exit').onclick = () => viewer.close();
+viewer.addEventListener('click', event => {
+  if (event.target === viewer) viewer.close();
 });
-
-prevBtn.addEventListener('click', () => {
-    currentIndex = (currentIndex - 1 + images.length) % images.length; // 循环到上一张
-    updateCarousel();
+viewer.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') showPhoto(position - 1);
+  if (event.key === 'ArrowRight') showPhoto(position + 1);
 });
-
-// 初始化轮播
-updateCarousel();
