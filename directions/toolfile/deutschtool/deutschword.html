@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>德语词卡 · 拾荒熊 GleanBear</title>
   <link rel="stylesheet" href="../../../assets/site.css">
+  <link rel="stylesheet" href="../../../assets/motion.css">
+  <script src="../../../assets/illustrations.js" defer></script>
   <script src="../../../assets/site.js" defer></script>
 
   <link rel="stylesheet" href="deutsch.css">
@@ -18,8 +20,8 @@
     <a class="brand" href="../../../index.html">GleanBear</a>
     <nav aria-label="主导航"><a href="../../../index.html">首页</a><a href="../../../directions/log.html">技术日志</a><a href="../../../directions/note.html">学习笔记</a><a href="../../../directions/gallery.html">画廊</a><a href="../../../directions/tools.html" aria-current="page">小工具</a></nav>
     <div class="actions">
-      <button class="icon open-search" aria-label="搜索文章" title="搜索文章">搜索</button>
-      <button class="icon theme">深色</button>
+      <button class="icon open-search" aria-label="搜索文章" title="搜索文章"><svg class="stroke search-mark" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+      <button class="icon theme" aria-label="切换到深色模式" title="切换到深色模式"><svg class="stroke moon-mark" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.6a9 9 0 0 1-11-11.3 9.1 9.1 0 1 0 11 11.3Z"/><path d="M17 2v6m-3-3h6"/></svg><svg class="stroke sun-mark" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
     </div>
   </div></header>
   <dialog aria-label="搜索文章">
@@ -30,7 +32,7 @@
     </form>
   </dialog>
   <main id="main" class="wrap german">
-    <div class="study-head between"><a class="text-link" id="return" href="deutsch.html">← 德语学习</a><span id="mode-name"></span></div>
+    <div class="study-head between"><a class="text-link" id="return" href="deutsch.html">← 德语学习</a><div class="lesson-type"><span class="emblem" data-art="book" aria-hidden="true"></span><span id="mode-name"></span></div></div>
     <p id="notice" role="status" hidden></p>
     <div id="view" class="session"><h1>德语练习</h1><p>正在读取词库…</p></div>
     <noscript>请启用 JavaScript 以进行练习。</noscript>

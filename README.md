@@ -11,12 +11,12 @@
 - 德语学习入口在 `directions/toolfile/deutschtool/deutsch.html`。词表 `vocabulary.js` 供笔记、词库和练习共用。排程、数据校验与 IndexedDB 在 `study.js`，界面在 `dashboard.js`、`word.js` 和 `notes.js`。
 - GIF 拆帧入口在 `directions/toolfile/gif/frames.html`。`gif.js` 在浏览器内合成完整帧，`export.js` 负责保存 PNG 和打包 ZIP。选择文件夹需浏览器支持并授权，下载 ZIP 可在本地解压。
 - 序列帧合成入口在 `directions/toolfile/spritesheet/sheet.html`。`atlas.js` 计算每帧位置并用原图绘制 PNG，`sheet.js` 负责排序、预览、设置和导出。可选的 JSON 以左上角为原点，使用像素坐标。
-- 全站配色与断点在 `assets/site.css`。搜索、主题和文章筛选在 `assets/site.js`。各页的导航使用相对路径。
+- 全站配色、排版与断点在 `assets/site.css`。图标和纸飞机由 `assets/illustrations.js` 按 `data-art` 填入，动效在 `assets/motion.css`，遵循系统的减少动态效果设置。搜索、主题和文章筛选在 `assets/site.js`。各页的导航使用相对路径。
 - `account/` 保留原有页面地址，当前没有账号服务，也不接收用户名和密码。
 
 ## 本地检查
 
-修改后，预览首页和对应栏目，检查链接、手机布局及深色模式。发布前用 `git status` 和 `git diff` 核对改动。
+新增小工具时，同时更新首页、技术日志和学习笔记的快捷入口及小工具卡片。修改后，预览首页和对应栏目，检查链接、手机布局及深色模式。发布前用 `git status` 和 `git diff` 核对改动。
 
 
 ## 德语进度

@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>学习笔记 · 拾荒熊 GleanBear</title>
   <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/motion.css">
+  <script src="../assets/illustrations.js" defer></script>
   <script src="../assets/site.js" defer></script>
 
 </head>
@@ -14,8 +16,8 @@
     <a class="brand" href="../index.html">GleanBear</a>
     <nav aria-label="主导航"><a href="../index.html">首页</a><a href="../directions/log.html">技术日志</a><a href="../directions/note.html" aria-current="page">学习笔记</a><a href="../directions/gallery.html">画廊</a><a href="../directions/tools.html">小工具</a></nav>
     <div class="actions">
-      <button class="icon open-search" aria-label="搜索文章" title="搜索文章">搜索</button>
-      <button class="icon theme">深色</button>
+      <button class="icon open-search" aria-label="搜索文章" title="搜索文章"><svg class="stroke search-mark" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+      <button class="icon theme" aria-label="切换到深色模式" title="切换到深色模式"><svg class="stroke moon-mark" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.6a9 9 0 0 1-11-11.3 9.1 9.1 0 1 0 11 11.3Z"/><path d="M17 2v6m-3-3h6"/></svg><svg class="stroke sun-mark" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
     </div>
   </div></header>
   <dialog aria-label="搜索文章">
@@ -26,19 +28,50 @@
     </form>
   </dialog>
   <main id="main" class="wrap">
-    <section class="heading"><h1>学习笔记</h1></section>
-      <a class="entry" href="notefile/note3_1.html">
-        <span class="copy"><strong>德语学习笔记</strong><span>读德国高校网站时遇到的专业、课程和学科词汇。</span></span>
-        <span class="tag">学习笔记</span><time datetime="2024-10-16">2024.10.16</time>
-      </a>
-      <a class="entry" href="notefile/note1_1.html">
-        <span class="copy"><strong>德国计算机硕士择校笔记</strong><span>德国高校官网、所在城市与慕尼黑工业大学的课程资料。</span></span>
-        <span class="tag">学习笔记</span><time datetime="2024-10-16">2024.10.16</time>
-      </a>
-      <a class="entry" href="notefile/note4_1.html">
-        <span class="copy"><strong>2024 年随笔</strong><span>十月至十二月的随笔目录，正文待补。</span></span>
-        <span class="tag">随笔</span><time datetime="2024-10-16">2024.10.16</time>
-      </a>
+    <div class="hero">
+      <span class="emblem" data-art="journal" aria-hidden="true"></span>
+      <div class="hero-copy"><h1 id="list-heading">学习笔记</h1><p>德语词汇、留学资料与随笔。</p></div>
+      <button class="flight" data-art="flight" type="button" aria-label="播放图标动效" title="播放图标动效" hidden></button>
+    </div>
+    <div class="archive">
+      <aside class="shortcuts" aria-label="小工具">
+        <div class="shortcut-head"><h2>小工具</h2><a href="tools.html">查看全部 <svg class="stroke next-mark" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+        <div class="minis">
+          <a class="mini" href="toolfile/deutschtool/deutsch.html">
+            <span class="emblem" data-art="book" aria-hidden="true"></span>
+            <div><h3>德语学习</h3><p>生词、复习与错题</p></div>
+          </a>
+          <a class="mini" href="toolfile/gif/frames.html">
+            <span class="emblem" data-art="film" aria-hidden="true"></span>
+            <div><h3>GIF 拆帧</h3><p>动图分解为 PNG</p></div>
+          </a>
+          <a class="mini" href="toolfile/spritesheet/sheet.html">
+            <span class="emblem" data-art="layers" aria-hidden="true"></span>
+            <div><h3>序列帧合成</h3><p>多张图片合成图集</p></div>
+          </a>
+        </div>
+      </aside>
+      <section id="posts" aria-labelledby="list-heading">
+        <div class="list-head">
+          <div class="filters" role="group" aria-label="按分类筛选">
+            <a href="../index.html#posts">全部</a><a href="log.html#posts">技术日志</a><a href="note.html#posts" aria-current="page">学习笔记</a><a href="../index.html?category=essay#posts">随笔</a>
+          </div>
+          <button id="random"><svg class="stroke shuffle-mark" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h2c7 0 8 12 14 12h4m-3-3 3 3-3 3M2 18h2q3 0 5-3m6-8q2-1 3-1h4m-3-3 3 3-3 3"/></svg>随机阅读</button>
+        </div>
+        <a class="entry" href="notefile/note3_1.html">
+          <span class="copy"><strong>德语学习笔记</strong><span>读德国高校网站时遇到的专业、课程和学科词汇。</span></span>
+          <span class="tag">学习笔记</span><time datetime="2024-10-16">2024.10.16</time>
+        </a>
+        <a class="entry" href="notefile/note1_1.html">
+          <span class="copy"><strong>德国计算机硕士择校笔记</strong><span>德国高校官网、所在城市与慕尼黑工业大学的课程资料。</span></span>
+          <span class="tag">学习笔记</span><time datetime="2024-10-16">2024.10.16</time>
+        </a>
+        <a data-draft class="entry" href="notefile/note4_1.html">
+          <span class="copy"><strong>2024 年随笔</strong><span>十月至十二月的随笔目录，正文待补。</span></span>
+          <span class="tag">随笔</span><time datetime="2024-10-16">2024.10.16</time>
+        </a>
+      </section>
+    </div>
   </main>
   <footer class="wrap"><span>© GleanBear · 拾荒熊</span><a href="#top">回到顶部</a></footer>
 </body>

@@ -1,11 +1,10 @@
 .gif {
-  --accent: #236556;
-  --check: #e4e1db;
-  --base: #f5f3ef;
+  --check: #e1e3e1;
+  --base: #f5f6f5;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
-.dark .gif { --accent: #88d5bc; --base: #3a3834; --check: #45423e; }
+.dark .gif { --base: #373b3c; --check: #444949; }
 .gif h2 { font-size: 19px; }
 .gif .intro { max-width: none; }
 .gif button:disabled { opacity: .42; cursor: default; }
@@ -16,10 +15,10 @@
 .gif .links { gap: 18px; white-space: nowrap; }
 #drop {
   border: 1px dashed var(--edge);
-  border-radius: 12px;
+  border-radius: 9px;
   text-align: center;
   padding: clamp(52px, 10vh, 94px) 20px;
-  background: color-mix(in srgb, var(--tint) 50%, var(--paper));
+  background: var(--sky);
 }
 #drop.dragging { outline: 2px solid var(--accent); background: var(--tint); }
 #drop h2 { font-size: clamp(20px, 2vw, 24px); }
@@ -82,3 +81,5 @@
   .gif .back { margin-bottom: 14px; }
   .gif .heading .intro { margin-top: 10px; font-size: 15px; }
 }
+
+#drop h2 { font-family: var(--serif); }

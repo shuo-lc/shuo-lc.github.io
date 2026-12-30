@@ -1,0 +1,36 @@
+/* Run each small interaction once. */
+@media (prefers-reduced-motion: no-preference) {
+  .needle,.wink,.cursor,.rays,.float,.leaves,.ribbon,.sun-dot,.gulls,.page-left,.page-right,.reel,.filmstrip,.swoop,.layer-top,.layer-mid,.layer-base,.pixels,.sprig,.plane{
+   transform-box:fill-box;transform-origin:center;
+  }
+  .playing .needle{animation:needle-turn .95s ease-in-out var(--delay, 0ms)}
+  @keyframes needle-turn{0%,100%{transform:rotate(0)}32%{transform:rotate(-34deg)}60%{transform:rotate(10deg)}79%{transform:rotate(-5deg)}}
+  .playing :is(.wink,.rays,.swoop,.pixels){animation:marks .78s ease-in-out calc(var(--delay, 0ms) + .12s)}
+  @keyframes marks{0%,100%{transform:scale(1)}26%{transform:scale(.73)}57%{transform:scale(1.13) translate(1px,-1.5px)}}
+  .playing .cursor{animation:type-blink .95s var(--delay, 0ms)}
+  @keyframes type-blink{0%,36%,58%,100%{opacity:1}17%,21%,73%,80%{opacity:.16}}
+  .playing :is(.float,.sun-dot){animation:float-once .8s ease-in-out var(--delay, 0ms)}
+  @keyframes float-once{0%,100%{transform:translateY(0)}46%{transform:translateY(-5px)}}
+  .playing :is(.leaves,.sprig){transform-origin:50% 100%;animation:grow .87s ease-in-out var(--delay, 0ms)}
+  @keyframes grow{0%,100%{transform:scale(1)}23%{transform:scale(.72) rotate(-13deg)}51%{transform:scale(1.09) rotate(9deg)}80%{transform:rotate(-4deg)}}
+  .playing .ribbon{transform-origin:50% 0;animation:ribbon .85s ease-in-out calc(var(--delay, 0ms) + .08s)}
+  @keyframes ribbon{0%,100%{transform:rotate(0)}40%{transform:rotate(-19deg)}73%{transform:rotate(8deg)}}
+  .playing .gulls{animation:gulls 1.14s ease-in-out var(--delay, 0ms)}
+  @keyframes gulls{0%,100%{transform:translate(0)}40%{transform:translate(7px,-3px) scaleY(.72)}65%{transform:translate(10px,-2px)}}
+  .playing .page-right{transform-origin:left bottom;animation:page-r .83s ease-in-out var(--delay, 0ms)}
+  .playing .page-left{transform-origin:right bottom;animation:page-l .83s ease-in-out calc(var(--delay, 0ms) + .09s)}
+  @keyframes page-r{0%,100%{transform:rotate(0)}35%{transform:rotate(-7deg) scaleX(.81)}68%{transform:rotate(1deg)}}
+  @keyframes page-l{0%,100%{transform:rotate(0)}38%{transform:rotate(4deg) scaleX(.93)}70%{transform:rotate(-1deg)}}
+  .playing .reel{animation:feed-film 1.04s cubic-bezier(.42,.0,.22,1) var(--delay, 0ms)}
+  @keyframes feed-film{0%{transform:rotate(0)}82%{transform:rotate(94deg)}100%{transform:rotate(90deg)}}
+  .playing .filmstrip{transform-origin:left center;animation:film-pull 1.04s ease-in-out var(--delay, 0ms)}
+  @keyframes film-pull{0%,100%{transform:scaleX(1)}48%{transform:scaleX(1.067) rotate(-4deg)}}
+  .playing .layer-top{animation:lift-layer .8s ease-in-out var(--delay, 0ms)}
+  .playing .layer-mid{animation:lift-layer .8s ease-in-out calc(var(--delay, 0ms) + .09s);--jump:-5px}
+  .playing .layer-base{animation:lift-layer .8s ease-in-out calc(var(--delay, 0ms) + .18s);--jump:-2.5px}
+  @keyframes lift-layer{0%,100%{transform:translateY(0)}40%{transform:translateY(var(--jump,-8px))}}
+  .playing .plane{animation:plane-lift 1.16s ease-in-out var(--delay, 0ms)}
+  .playing .trail{animation:trail-move 1.16s ease-in-out var(--delay, 0ms)}
+  @keyframes plane-lift{0%,100%{transform:translate(0,0)}22%{transform:translate(-6px,3px) rotate(4deg)}60%{transform:translate(11px,-7px) rotate(-6deg)}}
+  @keyframes trail-move{0%{stroke-dashoffset:0}100%{stroke-dashoffset:-38}}
+}

@@ -414,11 +414,11 @@
     ctx.beginPath();
     ctx.arc(0, 0, 38, 0, Math.PI * 2);
     ctx.clip();
-    ctx.fillStyle = "#246959";
+    ctx.fillStyle = "#576F6C";
     ctx.fillRect(-38, -38, 76, 76);
-    ctx.fillStyle = "#f6e2ad";
+    ctx.fillStyle = "#E7E0D2";
     ctx.fillRect(-38, -13, 76, 13);
-    ctx.fillStyle = "#ea773c";
+    ctx.fillStyle = "#C58D79";
     ctx.fillRect(-38, 0, 76, 26);
     $("sample").append(canvas);
   }

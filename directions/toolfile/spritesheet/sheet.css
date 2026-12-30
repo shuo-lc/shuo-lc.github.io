@@ -1,13 +1,12 @@
 .sheet {
-  --accent: #236556;
-  --check: #e6e3dc;
-  --base: #f6f5f2;
+  --check: #e1e3e1;
+  --base: #f5f6f5;
   --wash: color-mix(in srgb, var(--paper) 48%, var(--tint));
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
   accent-color: var(--accent);
 }
-.dark .sheet { --accent: #88d5bc; --base: #393835; --check: #44423f; }
+.dark .sheet { --base: #373b3c; --check: #444949; }
 .sheet .heading { padding: 36px 0 28px; }
 .sheet .intro { max-width: none; margin-top: 12px; }
 .sheet h2 { font-size: 18px; }
@@ -23,7 +22,7 @@
 #drop {
   display: flex; align-items: center; justify-content: space-evenly;
   padding: clamp(54px, 9vh, 88px) 24px; gap: 28px;
-  border: 1px dashed var(--edge); border-radius: 12px; background: var(--wash);
+  border: 1px dashed var(--edge); border-radius: 9px; background: var(--sky);
 }
 #drop h2 { font-size: clamp(20px, 2vw, 24px); }
 #drop p { margin: 8px 0 24px; color: var(--muted); font-size: 15px; }
@@ -126,3 +125,5 @@
   #drop p { margin: 6px 0 16px; font-size: 14px; }
   #sample { width: min(82%, 238px); }
 }
+
+#drop h2 { font-family: var(--serif); }
