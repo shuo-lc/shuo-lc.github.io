@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>序列帧合成 · 拾荒熊 GleanBear</title>
+  <link rel="stylesheet" href="../../../assets/site.css">
+  <link rel="stylesheet" href="sheet.css">
+  <script src="../../../assets/site.js" defer></script>
+  <script src="atlas.js" defer></script>
+  <script src="sheet.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header><div class="wrap bar">
+    <a class="brand" href="../../../index.html">GleanBear</a>
+    <nav aria-label="主导航"><a href="../../../index.html">首页</a><a href="../../log.html">技术日志</a><a href="../../note.html">学习笔记</a><a href="../../gallery.html">画廊</a><a href="../../tools.html" aria-current="page">小工具</a></nav>
+    <div class="actions">
+      <button class="icon open-search" aria-label="搜索文章" title="搜索文章">搜索</button>
+      <button class="icon theme">深色</button>
+    </div>
+  </div></header>
+  <dialog aria-label="搜索文章">
+    <form action="../../../index.html#posts" role="search">
+      <input name="q" type="search" aria-label="文章关键词" placeholder="搜索标题、分类或简介" autocomplete="off" autofocus>
+      <button class="primary">搜索</button>
+      <button type="button" class="icon close" aria-label="关闭搜索">关闭</button>
+    </form>
+  </dialog>
+  <main id="main" class="wrap sheet">
+    <div class="heading">
+      <a href="../../tools.html" class="back">← 小工具</a>
+      <h1>序列帧合成</h1>
+      <p class="intro">将多张图片按顺序排成一张 PNG 图集。可预览动画，所有图片只在浏览器本地处理。</p>
+    </div>
+    <input id="files" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" multiple hidden>
+    <section id="drop" aria-labelledby="import-title">
+      <div class="prompt">
+        <h2 id="import-title">把图片拖到这里</h2>
+        <p>可多选 PNG、JPG 或 WebP 图片</p>
+        <div class="inline">
+          <button type="button" id="pick" class="primary">选择图片</button>
+          <button type="button" id="demo">试用示例</button>
+        </div>
+      </div>
+      <div id="sample" aria-hidden="true"></div>
+    </section>
+    <noscript>请启用 JavaScript 后再使用序列帧合成工具。</noscript>
+    <div id="operation" hidden>
+      <div class="line"><span id="stage" role="status"></span><button id="cancel">取消</button></div>
+      <progress id="progress-bar" aria-label="处理进度"></progress>
+    </div>
+    <p id="message" role="status" hidden></p>
+    <div id="editor" hidden>
+      <section class="preview" aria-label="预览">
+        <div class="line">
+          <div class="inline modes">
+            <button id="grid-view" aria-pressed="true">图集预览</button>
+            <button id="motion-view" aria-pressed="false">动画预览</button>
+          </div>
+          <span id="dimensions"></span>
+        </div>
+        <div class="stage">
+          <canvas id="preview" class="checker" aria-label="图集预览"></canvas>
+          <p id="invalid" role="alert" hidden></p>
+        </div>
+        <div class="line below" id="grid-tools">
+          <span id="layout" aria-live="polite"></span>
+          <label class="check"><input type="checkbox" id="guides" checked> 显示网格</label>
+        </div>
+        <div class="line below" id="player" hidden>
+          <div class="inline">
+            <button id="previous">上一帧</button><button id="play">播放</button><button id="next">下一帧</button>
+          </div>
+          <span id="counter"></span>
+          <label>帧率
+            <select id="fps" aria-label="每秒帧数">
+              <option>6</option><option>8</option><option selected>12</option><option>15</option>
+              <option>24</option><option>25</option><option>30</option><option>60</option>
+            </select> fps
+          </label>
+        </div>
+      </section>
+      <section class="sequence" aria-labelledby="sequence-title">
+        <div class="line">
+          <h2 id="sequence-title">帧顺序 <span id="total"></span></h2>
+          <div class="inline">
+            <button id="sort">按文件名</button>
+            <button id="reverse">倒序</button>
+            <button id="add">添加图片</button>
+            <button id="clear">清空</button>
+          </div>
+        </div>
+        <div id="strip" aria-label="点击选择，拖动调整顺序"></div>
+        <div class="line frame-tools">
+          <span id="selected"></span>
+          <div class="inline">
+            <button id="earlier">前移</button><button id="later">后移</button><button id="remove">移除</button>
+          </div>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="panel-title">
+        <div class="line">
+          <h2 id="panel-title">排版设置</h2>
+          <button id="restore">恢复默认</button>
+        </div>
+        <div class="fields" id="fields">
+          <label>排列方式
+            <select id="arrange">
+              <option value="auto">自动排列</option>
+              <option value="row">单行</option>
+              <option value="column">单列</option>
+              <option value="custom">自定列数</option>
+            </select>
+          </label>
+          <label>每行列数<input type="number" id="columns" min="1" max="1024" step="1" inputmode="numeric" required></label>
+          <label>单帧宽度 (px)<input type="number" id="cell-width" min="1" max="16384" step="1" inputmode="numeric" required></label>
+          <label>单帧高度 (px)<input type="number" id="cell-height" min="1" max="16384" step="1" inputmode="numeric" required></label>
+          <label>帧间距 (px)<input type="number" id="gap" value="0" min="0" max="4096" step="1" inputmode="numeric" required></label>
+          <label>外边距 (px)<input type="number" id="margin" value="0" min="0" max="4096" step="1" inputmode="numeric" required></label>
+        </div>
+        <div class="line options">
+          <label class="check"><input type="checkbox" id="transparent" checked> 透明背景</label>
+          <label class="check">底色 <input type="color" id="color" aria-label="背景颜色" value="#ffffff" disabled></label>
+        </div>
+        <p class="hint" id="fit"></p>
+        <label class="naming">文件名<input id="name" type="text" maxlength="72" value="spritesheet" placeholder="spritesheet" autocomplete="off"></label>
+        <button id="export" class="primary">下载 PNG 图集</button>
+        <div class="line secondary-actions">
+          <button id="save" hidden>另存为…</button><button id="json">下载坐标 JSON</button>
+        </div>
+      </section>
+    </div>
+    <div class="notes">
+      <details>
+        <summary>图片如何排列？</summary>
+        <p>每次导入按文件名中的数字排序，例如 1、2、10。新图片追加到末尾。可以拖动缩略图排序，也可以选中一帧后点“前移”或“后移”。</p>
+        <p>图集从左上角开始，先向右再换行。默认使用所有图片中的最大宽度和最大高度作为单帧尺寸。较小的图片居中，超出单帧尺寸的图片会等比缩小。网格、选中框和棋盘格不会写入 PNG。</p>
+        <p>坐标 JSON 包含单帧尺寸、帧顺序和每一帧的矩形位置，原点在图集左上角。动画仅供预览，下载的 PNG 是一张静态图集。</p>
+        <p>最多导入 1,024 张图片。图集单边最长 16,384 像素，总像素最多 67,108,864。若设备内存不足，请缩小单帧尺寸或分批合成。</p>
+      </details>
+      <p>素材是 GIF？先用 <a href="../gif/frames.html">GIF 拆帧</a> 导出 PNG。</p>
+    </div>
+  </main>
+  <footer class="wrap"><span>© GleanBear · 拾荒熊</span><a href="#top">回到顶部</a></footer>
+</body>
+</html>
