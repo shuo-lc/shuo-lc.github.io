@@ -69,9 +69,8 @@
 .numbers { margin:25px 0; color:var(--muted); font-size:14px; }
 .numbers strong { display:block; color:var(--green); font-size:32px; font-weight:600; }
 .empty { margin:40px 0; color:var(--muted); }
-.german article .inline-links { margin:12px 0 28px; }
-.note-term { grid-template-columns:1.2fr 1fr auto; font-size:15px; padding:11px 0; }
-.note-term:target { background:var(--wash); }
+.note-term { grid-template-columns:1.2fr 1fr; font-size:15px; padding:11px 0; }
+.note-term[aria-current="location"] { background:var(--wash); }
 #editor { background:var(--paper); color:var(--ink); padding:0; width:min(540px,95%); border-radius:10px; }
 #term-form { display:grid; gap:12px; font-size:15px; padding:25px; }
 #term-form label { display:grid; gap:4px; }
@@ -125,9 +124,8 @@
   .numbers div { font-size:13px; }
   .record { gap:3px; }
   .study-head { margin:21px 0; }
-  .note-term { grid-template-columns:1fr auto; gap:3px 8px; }
-  .note-term button { grid-area:1/2/3/3; align-self:center; padding:6px; }
-  .german article a+a { margin:0; }
+  .note-term { grid-template-columns:1fr; gap:3px; }
+  .note-term span[lang="de"] { font-weight:600; }
   .question { padding:15px 0 18px; }
   .answer { padding:15px; }
   .session .choices button { min-width:0; flex:1; }

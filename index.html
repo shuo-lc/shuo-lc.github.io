@@ -33,59 +33,40 @@
       <div class="hero-copy"><h1 id="list-heading">拾荒熊的手记</h1><p>游戏开发、德语学习和日常随笔。</p></div>
       <button class="flight" data-art="flight" type="button" aria-label="播放图标动效" title="播放图标动效" hidden></button>
     </div>
-    <div class="archive">
-      <aside class="shortcuts" aria-label="小工具">
-        <div class="shortcut-head"><h2>小工具</h2><a href="directions/tools.html">查看全部 <svg class="stroke next-mark" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
-        <div class="minis">
-          <a class="mini" href="directions/toolfile/deutschtool/deutsch.html">
-            <span class="emblem" data-art="book" aria-hidden="true"></span>
-            <div><h3>德语学习</h3><p>生词、复习与错题</p></div>
-          </a>
-          <a class="mini" href="directions/toolfile/gif/frames.html">
-            <span class="emblem" data-art="film" aria-hidden="true"></span>
-            <div><h3>GIF 拆帧</h3><p>动图分解为 PNG</p></div>
-          </a>
-          <a class="mini" href="directions/toolfile/spritesheet/sheet.html">
-            <span class="emblem" data-art="layers" aria-hidden="true"></span>
-            <div><h3>序列帧合成</h3><p>多张图片合成图集</p></div>
-          </a>
+    <section id="posts" aria-labelledby="list-heading">
+      <div class="list-head">
+        <div class="filters" role="group" aria-label="按分类筛选">
+          <button aria-pressed="true">全部</button><button aria-pressed="false">技术日志</button><button aria-pressed="false">学习笔记</button><button aria-pressed="false">随笔</button>
         </div>
-      </aside>
-      <section id="posts" aria-labelledby="list-heading">
-        <div class="list-head">
-          <div class="filters" role="group" aria-label="按分类筛选">
-            <button aria-pressed="true">全部</button><button aria-pressed="false">技术日志</button><button aria-pressed="false">学习笔记</button><button aria-pressed="false">随笔</button>
-          </div>
-          <button id="random"><svg class="stroke shuffle-mark" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h2c7 0 8 12 14 12h4m-3-3 3 3-3 3M2 18h2q3 0 5-3m6-8q2-1 3-1h4m-3-3 3 3-3 3"/></svg>随机阅读</button>
-        </div>
-        <div id="query" hidden><span></span><a href="index.html#posts">清除搜索</a></div>
-        <p id="empty" role="status" hidden>没有找到匹配的文章，试试其他关键词或分类。</p>
-        <a class="entry" href="directions/logfile/DateBase.html">
-          <span class="copy"><strong>数据库基础与 SQL 查询</strong><span>从关系模型、建表到查询，整理常用 SQL 语句和示例。</span></span>
-          <span class="tag">技术日志</span><time datetime="2024-11-14">2024.11.14</time>
-        </a>
-        <a class="entry" href="directions/logfile/logNet2.html">
-          <span class="copy"><strong>2D 游戏开发提纲</strong><span>相机、角色与操作，以及一局游戏从开始到结束的流程。</span></span>
-          <span class="tag">技术日志</span><time datetime="2024-10-21">2024.10.21</time>
-        </a>
-        <a class="entry" href="directions/notefile/note3_1.html">
-          <span class="copy"><strong>德语学习笔记</strong><span>读德国高校网站时遇到的专业、课程和学科词汇。</span></span>
-          <span class="tag">学习笔记</span><time datetime="2024-10-16">2024.10.16</time>
-        </a>
-        <a class="entry" href="directions/notefile/note1_1.html">
-          <span class="copy"><strong>德国计算机硕士择校笔记</strong><span>德国高校官网、所在城市与慕尼黑工业大学的课程资料。</span></span>
-          <span class="tag">学习笔记</span><time datetime="2024-10-16">2024.10.16</time>
-        </a>
-        <a class="entry" data-draft href="directions/notefile/note4_1.html">
-          <span class="copy"><strong>2024 年随笔</strong><span>十月至十二月的随笔目录，正文待补。</span></span>
-          <span class="tag">随笔</span><time datetime="2024-10-16">2024.10.16</time>
-        </a>
-        <a class="entry" href="directions/logfile/logNet1.html">
-          <span class="copy"><strong>从零搭建个人网站</strong><span>购买域名、配置服务器，以及第一次尝试前端和后端开发。</span></span>
-          <span class="tag">技术日志</span><time datetime="2024-10-14">2024.10.14</time>
-        </a>
-      </section>
-    </div>
+        <button id="random"><svg class="stroke shuffle-mark" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h2c7 0 8 12 14 12h4m-3-3 3 3-3 3M2 18h2q3 0 5-3m6-8q2-1 3-1h4m-3-3 3 3-3 3"/></svg>随机阅读</button>
+      </div>
+      <div id="query" hidden><span></span><a href="index.html#posts">清除搜索</a></div>
+      <p id="empty" role="status" hidden>没有找到匹配的文章，试试其他关键词或分类。</p>
+      <a class="entry" href="directions/logfile/DateBase.html">
+        <span class="copy"><strong>数据库基础与 SQL 查询</strong><span>从关系模型、建表到查询，整理常用 SQL 语句和示例。</span></span>
+        <span class="tag">技术日志</span><time datetime="2024-11-14">2024.11.14</time>
+      </a>
+      <a class="entry" href="directions/logfile/logNet2.html">
+        <span class="copy"><strong>2D 游戏开发提纲</strong><span>相机、角色与操作，以及一局游戏从开始到结束的流程。</span></span>
+        <span class="tag">技术日志</span><time datetime="2024-10-21">2024.10.21</time>
+      </a>
+      <a class="entry" href="directions/notefile/note3_1.html">
+        <span class="copy"><strong>德语学习笔记</strong><span>读德国高校网站时遇到的专业、课程和学科词汇。</span></span>
+        <span class="tag">学习笔记</span><time datetime="2024-10-16">2024.10.16</time>
+      </a>
+      <a class="entry" href="directions/notefile/note1_1.html">
+        <span class="copy"><strong>德国计算机硕士择校笔记</strong><span>德国高校官网、所在城市与慕尼黑工业大学的课程资料。</span></span>
+        <span class="tag">学习笔记</span><time datetime="2024-10-16">2024.10.16</time>
+      </a>
+      <a class="entry" data-draft href="directions/notefile/note4_1.html">
+        <span class="copy"><strong>2024 年随笔</strong><span>十月至十二月的随笔目录，正文待补。</span></span>
+        <span class="tag">随笔</span><time datetime="2024-10-16">2024.10.16</time>
+      </a>
+      <a class="entry" href="directions/logfile/logNet1.html">
+        <span class="copy"><strong>从零搭建个人网站</strong><span>购买域名、配置服务器，以及第一次尝试前端和后端开发。</span></span>
+        <span class="tag">技术日志</span><time datetime="2024-10-14">2024.10.14</time>
+      </a>
+    </section>
   </main>
   <footer class="wrap"><span>© GleanBear · 拾荒熊</span><a href="#top">回到顶部</a></footer>
 </body>

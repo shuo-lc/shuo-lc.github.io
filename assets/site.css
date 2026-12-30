@@ -69,7 +69,7 @@ a:hover, button:enabled:hover { color: var(--accent); }
 
 /* Navigation and shared controls */
 .bar, .actions, nav, .buttons, footer, .back, dialog form,
-.hero, .list-head, .filters, #random, #query, .mini, .tool-title, .article-head {
+.hero, .list-head, .filters, #random, #query, .tool-title, .article-head {
   display: flex; align-items: center;
 }
 .bar, footer, .list-head { justify-content: space-between; }
@@ -122,15 +122,8 @@ button.flight, button.flight:enabled:hover { color: #96aaa1; }
 .tool-title .emblem { width: 76px; }
 .tool-title .intro { color: var(--muted); font-size: 15px; margin-top: 8px; }
 
-/* Archives and shortcuts */
-.archive { display: flex; flex-direction: column; gap: 18px; }
-.shortcut-head { display: none; }
-.minis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
-.mini { padding-right: 16px; margin: 21px 0; gap: 15px; }
-.mini + .mini { border-left: 1px solid var(--line); padding-left: clamp(20px, 3.5vw, 52px); }
-.mini .emblem { width: 50px; }
-.mini h3 { font-size: 16px; font-weight: 600; }
-.mini p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+/* Article lists */
+#posts { margin-top: 12px; }
 .list-head { min-height: 55px; border-bottom: 1px solid var(--line); }
 .filters { gap: 27px; color: var(--muted); font-size: 14px; }
 .filters > * { padding: 14px 0; position: relative; }
@@ -141,7 +134,7 @@ button.flight, button.flight:enabled:hover { color: #96aaa1; }
 #random { gap: 8px; padding: 10px 0; font-size: 14px; color: var(--accent); }
 #random:enabled:hover { text-decoration: underline; text-underline-offset: 4px; }
 #random:disabled { opacity: .5; }
-#random .stroke, .shortcut-head .stroke { width: 16px; height: 16px; }
+#random .stroke { width: 16px; height: 16px; }
 #query { gap: 16px; padding: 20px 0; overflow-wrap: anywhere; }
 #query a { white-space: nowrap; color: var(--accent); }
 #empty { padding: 36px 0; color: var(--muted); }
@@ -240,14 +233,6 @@ figcaption { margin-top: 10px; }
   .tool-title, .article-head { gap: 12px; }
   .tool-title .emblem, .article-head .emblem { width: 52px; }
   .tool-title .intro { font-size: 14px; }
-  .archive { gap: 28px; margin-top: 12px; }
-  .shortcuts { order: 2; }
-  .shortcut-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .shortcut-head h2 { font: bold 21px var(--serif); }
-  .shortcut-head a { color: var(--accent); font-size: 13px; }
-  .minis { display: block; border-bottom: none; }
-  .mini, .mini + .mini { border: none; border-bottom: 1px solid var(--line); padding: 15px 0; margin: 0; gap: 19px; }
-  .mini .emblem { width: 58px; }
   .list-head { gap: 8px; }
   .filters { gap: 14px; font-size: 13px; }
   #random { gap: 3px; font-size: 13px; }

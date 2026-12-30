@@ -7,19 +7,18 @@
         <div class="note-term" id="term-${t.id}">
           <span lang="de">${esc(S.name(t))}</span>
           <span>${esc(t.zh)}</span>
-          <button class="text-link" data-id="${t.id}" ${t.active?'disabled':''}>${t.active?'已加入':'加入复习'}</button>
         </div>`).join('')).join('');
   }
-  view.onclick=async e=>{
-    const button=e.target.closest('button');
-    if (!button||S.busy) return;
-    if (await S.save(d=>S.toggleTerm(d,button.dataset.id))) {
-      button.disabled=true;
-      button.textContent='已加入';
-    }
-  };
+  function showLinkedTerm() {
+    view.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    if (!location.hash.startsWith('#term-')) return;
+    const term=document.getElementById(location.hash.slice(1));
+    term?.setAttribute('aria-current','location');
+    term?.scrollIntoView({block:'center'});
+  }
+  window.addEventListener('hashchange',showLinkedTerm);
   S.init(()=>{
     draw();
-    if (location.hash.startsWith('#term-')) document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'center'});
+    showLinkedTerm();
   });
 })();
