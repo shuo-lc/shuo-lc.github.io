@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GIF 拆帧 · 拾荒熊 GleanBear</title>
+  <link rel="stylesheet" href="../../../assets/site.css">
+  <link rel="stylesheet" href="frames.css">
+  <script src="../../../assets/site.js" defer></script>
+  <script src="gif.js" defer></script>
+  <script src="export.js" defer></script>
+  <script src="frames.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header><div class="wrap bar">
+    <a class="brand" href="../../../index.html">GleanBear</a>
+    <nav aria-label="主导航"><a href="../../../index.html">首页</a><a href="../../log.html">技术日志</a><a href="../../note.html">学习笔记</a><a href="../../gallery.html">画廊</a><a href="../../tools.html" aria-current="page">小工具</a></nav>
+    <div class="actions">
+      <button class="icon open-search" aria-label="搜索文章" title="搜索文章">搜索</button>
+      <button class="icon theme">深色</button>
+    </div>
+  </div></header>
+  <dialog aria-label="搜索文章">
+    <form action="../../../index.html#posts" role="search">
+      <input name="q" type="search" aria-label="文章关键词" placeholder="搜索标题、分类或简介" autocomplete="off" autofocus>
+      <button class="primary">搜索</button>
+      <button type="button" class="icon close" aria-label="关闭搜索">关闭</button>
+    </form>
+  </dialog>
+  <main id="main" class="wrap gif">
+    <div class="heading">
+      <a href="../../tools.html" class="back">← 小工具</a>
+      <h1>GIF 拆帧</h1>
+      <p class="intro">将每一帧保存为原尺寸 PNG，保留透明区域。文件只在当前浏览器中处理。</p>
+    </div>
+    <input id="file" type="file" accept=".gif,image/gif" hidden>
+    <section id="drop" aria-label="导入 GIF">
+      <h2>把 GIF 拖到这里</h2>
+      <p>一次选择一个文件，最大 100 MB</p>
+      <button id="pick" class="primary" type="button">选择 GIF 文件</button>
+    </section>
+    <noscript>拆帧需要启用 JavaScript。</noscript>
+    <div id="operation" hidden>
+      <div class="line"><span id="stage"></span><button id="cancel" type="button">取消</button></div>
+      <progress id="bar" aria-label="处理进度"></progress>
+    </div>
+    <p id="message" role="status" hidden></p>
+    <div id="result" hidden>
+      <div class="line source">
+        <div><h2 id="filename"></h2><p id="properties"></p></div>
+        <div class="links"><button id="replace">更换 GIF</button><button id="reset">清空</button></div>
+      </div>
+      <div class="workspace">
+        <section aria-label="预览">
+          <div class="screen checker" id="screen"></div>
+          <div class="seek">
+            <button id="prev" aria-label="上一帧">上一帧</button>
+            <input id="position" aria-label="切换预览帧" type="range" min="1" value="1">
+            <button id="next" aria-label="下一帧">下一帧</button>
+          </div>
+          <div class="line"><span id="info" aria-live="polite"></span><button id="single">下载当前帧</button></div>
+        </section>
+        <section class="settings-panel" aria-labelledby="save-heading">
+          <h2 id="save-heading">批量保存</h2>
+          <label>文件名前缀<input id="prefix" type="text" maxlength="64" autocomplete="off" placeholder="frame"></label>
+          <div class="bounds">
+            <label>起始帧<input type="number" id="first" min="1" step="1" inputmode="numeric" required></label>
+            <label>结束帧<input type="number" id="last" min="1" step="1" inputmode="numeric" required></label>
+          </div>
+          <div class="line"><span id="count" role="status"></span><button id="all">全部帧</button></div>
+          <p id="example"></p>
+          <button id="folder" class="primary" hidden>保存到文件夹</button>
+          <button id="zip" class="secondary">下载 ZIP</button>
+          <p id="tip">自动新建子文件夹，重名时添加序号。</p>
+        </section>
+      </div>
+      <section class="strip" aria-labelledby="strip-title">
+        <div class="line"><h2 id="strip-title">帧序列</h2>
+          <div class="links"><button id="earlier">上一组</button><span id="page"></span><button id="later">下一组</button></div>
+        </div>
+        <div id="thumbs"></div>
+      </section>
+    </div>
+    <details id="help">
+      <summary>图片会保存在哪里？</summary>
+      <p>拆帧后可下载单张 PNG，或指定起始帧和结束帧批量导出。编号从 0001 开始，截取部分帧时保留原编号。</p>
+      <p>浏览器支持目录选择时，点“保存到文件夹”并选择位置。若没有此按钮，请下载 ZIP 后解压到目标文件夹。下载位置由浏览器设置决定。</p>
+      <p>单个 GIF 最多 100 MB、5,000 帧，每帧最多 16,777,216 像素，单边不超过 16,384 像素。全部 PNG 合计超过 1 GB 时，会停止拆帧。</p>
+    </details>
+  </main>
+  <footer class="wrap"><span>© GleanBear · 拾荒熊</span><a href="#top">回到顶部</a></footer>
+</body>
+</html>

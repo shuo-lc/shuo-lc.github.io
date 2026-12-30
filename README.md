@@ -9,6 +9,7 @@
 - 学习笔记和随笔放在 `directions/notefile/`，同时更新首页和 `directions/note.html` 的列表。
 - 画廊内容位于 `directions/gallery.html`。复制一组 `figure`，更新链接、图片路径、替代文本和说明即可。
 - 德语学习入口在 `directions/toolfile/deutschtool/deutsch.html`。词表 `vocabulary.js` 供笔记、词库和练习共用。排程、数据校验与 IndexedDB 在 `study.js`，界面在 `dashboard.js`、`word.js` 和 `notes.js`。
+- GIF 拆帧入口在 `directions/toolfile/gif/frames.html`。`gif.js` 在浏览器内合成完整帧，`export.js` 负责保存 PNG 和打包 ZIP。选择文件夹需浏览器支持并授权，下载 ZIP 可在本地解压。
 - 全站配色与断点在 `assets/site.css`。搜索、主题和文章筛选在 `assets/site.js`。各页的导航使用相对路径。
 - `account/` 保留原有页面地址，当前没有账号服务，也不接收用户名和密码。
 
