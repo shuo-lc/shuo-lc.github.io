@@ -1,17 +1,17 @@
-# 拾荒熊的手记 · GleanBear
+# mixiaoshi
 
 纯静态个人网站。直接用浏览器打开 `index.html` 即可预览，无需构建。
 
 ## 维护页面
 
-- 首页与搜索使用 `index.html` 中的文章列表。搜索范围包括标题、简介、分类和日期。
-- 新增技术日志时，把文章放入 `directions/logfile/`，同时更新首页和 `directions/log.html` 的列表。数据库文章的实际文件名是 `DateBase.html`，请保持大小写一致。
-- 学习笔记和随笔放在 `directions/notefile/`，同时更新首页和 `directions/note.html` 的列表。
-- 画廊内容位于 `directions/gallery.html`。复制一组 `figure`，更新链接、图片路径、替代文本和说明即可。
+- 首页只展示站名和兴趣方向。主导航统一为首页、笔记、小工具。
+- 笔记列表只维护在 `directions/note.html`，按日期倒序，每项显示标题和日期。搜索也会匹配 `data-keywords`。随机阅读只从当前搜索结果选取。
+- 新笔记沿用 `directions/notefile/`，旧文章保留原路径及大小写，如 `directions/logfile/DateBase.html`。原栏目 `directions/log.html` 自动跳转到笔记。
+- 未完成的随笔保留原文件，不加入笔记列表。正文写完后可移除 `noindex` 并添加列表项。知道原地址仍能打开草稿，不要存放私人内容。
 - 德语学习入口在 `directions/toolfile/deutschtool/deutsch.html`。词表 `vocabulary.js` 供笔记、词库和练习共用。排程、数据校验与 IndexedDB 在 `study.js`，界面在 `dashboard.js`、`word.js` 和 `notes.js`。
 - GIF 拆帧入口在 `directions/toolfile/gif/frames.html`。`gif.js` 在浏览器内合成完整帧，`export.js` 负责保存 PNG 和打包 ZIP。选择文件夹需浏览器支持并授权，下载 ZIP 可在本地解压。
 - 序列帧合成入口在 `directions/toolfile/spritesheet/sheet.html`。`atlas.js` 计算每帧位置并用原图绘制 PNG，`sheet.js` 负责排序、预览、设置和导出。可选的 JSON 以左上角为原点，使用像素坐标。
-- 全站配色、排版与断点在 `assets/site.css`。图标和纸飞机由 `assets/illustrations.js` 按 `data-art` 填入，动效在 `assets/motion.css`，遵循系统的减少动态效果设置。搜索、主题和文章筛选在 `assets/site.js`。各页的导航使用相对路径。
+- 全站配色、排版与断点在 `assets/site.css`。图标和纸飞机由 `assets/illustrations.js` 按 `data-art` 填入，动效在 `assets/motion.css`，遵循系统的减少动态效果设置。搜索、主题和阅读返回位置在 `assets/site.js`。各页的导航使用相对路径。
 - `account/` 保留原有页面地址，当前没有账号服务，也不接收用户名和密码。
 
 ## 本地检查

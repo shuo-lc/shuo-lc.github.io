@@ -1,6 +1,6 @@
 /* Run each small interaction once. */
 @media (prefers-reduced-motion: no-preference) {
-  .needle,.wink,.cursor,.rays,.float,.leaves,.ribbon,.sun-dot,.gulls,.page-left,.page-right,.reel,.filmstrip,.swoop,.layer-top,.layer-mid,.layer-base,.pixels,.sprig,.plane{
+  .needle,.wink,.cursor,.rays,.float,.leaves,.ribbon,.page-left,.page-right,.reel,.filmstrip,.swoop,.layer-top,.layer-mid,.layer-base,.pixels,.sprig,.plane{
    transform-box:fill-box;transform-origin:center;
   }
   .playing .needle{animation:needle-turn .95s ease-in-out var(--delay, 0ms)}
@@ -9,14 +9,12 @@
   @keyframes marks{0%,100%{transform:scale(1)}26%{transform:scale(.73)}57%{transform:scale(1.13) translate(1px,-1.5px)}}
   .playing .cursor{animation:type-blink .95s var(--delay, 0ms)}
   @keyframes type-blink{0%,36%,58%,100%{opacity:1}17%,21%,73%,80%{opacity:.16}}
-  .playing :is(.float,.sun-dot){animation:float-once .8s ease-in-out var(--delay, 0ms)}
+  .playing .float{animation:float-once .8s ease-in-out var(--delay, 0ms)}
   @keyframes float-once{0%,100%{transform:translateY(0)}46%{transform:translateY(-5px)}}
   .playing :is(.leaves,.sprig){transform-origin:50% 100%;animation:grow .87s ease-in-out var(--delay, 0ms)}
   @keyframes grow{0%,100%{transform:scale(1)}23%{transform:scale(.72) rotate(-13deg)}51%{transform:scale(1.09) rotate(9deg)}80%{transform:rotate(-4deg)}}
   .playing .ribbon{transform-origin:50% 0;animation:ribbon .85s ease-in-out calc(var(--delay, 0ms) + .08s)}
   @keyframes ribbon{0%,100%{transform:rotate(0)}40%{transform:rotate(-19deg)}73%{transform:rotate(8deg)}}
-  .playing .gulls{animation:gulls 1.14s ease-in-out var(--delay, 0ms)}
-  @keyframes gulls{0%,100%{transform:translate(0)}40%{transform:translate(7px,-3px) scaleY(.72)}65%{transform:translate(10px,-2px)}}
   .playing .page-right{transform-origin:left bottom;animation:page-r .83s ease-in-out var(--delay, 0ms)}
   .playing .page-left{transform-origin:right bottom;animation:page-l .83s ease-in-out calc(var(--delay, 0ms) + .09s)}
   @keyframes page-r{0%,100%{transform:rotate(0)}35%{transform:rotate(-7deg) scaleX(.81)}68%{transform:rotate(1deg)}}

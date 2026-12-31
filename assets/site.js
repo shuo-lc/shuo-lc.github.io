@@ -13,50 +13,95 @@
     try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
   });
 
-  const search = document.querySelector('dialog');
-  const query = (new URLSearchParams(location.search).get('q') || '').trim();
-  document.querySelector('.open-search').addEventListener('click', () => {
-    const field = search.querySelector('input');
-    field.value = query;
-    search.showModal();
-    field.select();
-  });
-  search.querySelector('.close').addEventListener('click', () => search.close());
-  search.addEventListener('click', event => {
-    if (event.target === search) search.close();
-  });
-
-  const archive = document.querySelector('#posts');
-  if (archive) {
-    const rows = [...archive.querySelectorAll('.entry')];
-    const filters = [...archive.querySelectorAll('.filters button')];
-    const empty = document.querySelector('#empty');
-    const banner = document.querySelector('#query');
-    const random = document.querySelector('#random');
-    const published = () => rows.filter(row => !row.hidden && !row.hasAttribute('data-draft'));
-
-    function filter(active) {
-      for (const button of filters) button.setAttribute('aria-pressed', String(active === button));
-      for (const row of rows) {
-        const match = active === filters[0] || active.textContent === row.querySelector('.tag').textContent;
-        row.hidden = !match || !row.textContent.toLowerCase().includes(query.toLowerCase());
-      }
-      empty.hidden = rows.some(row => !row.hidden);
-      random.disabled = published().length === 0;
-    }
-
-    if (filters.length) {
-      if (query) {
-        banner.hidden = false;
-        banner.querySelector('span').textContent = '搜索「' + query + '」';
-      }
-      for (const button of filters) button.addEventListener('click', () => filter(button));
-      const essay = new URLSearchParams(location.search).get('category') === 'essay';
-      filter(essay ? filters[filters.length - 1] : filters[0]);
-    }
-    random.addEventListener('click', () => {
-      const articles = published();
-      if (articles.length) location.assign(articles[Math.floor(Math.random() * articles.length)].href);
-    });
+  const params = new URLSearchParams(location.search);
+  // Keep old search and archive bookmarks working.
+  if (document.body.classList.contains('home') &&
+      (location.hash === '#posts' || params.has('q') || params.has('category'))) {
+    location.replace('directions/note.html' + location.search);
+    return;
   }
+
+  // Carry the list position for one navigation in this tab only. Article URLs
+  // stay shareable and a direct visit always has a plain link back to Notes.
+  const key = 'mixiaoshi:notes';
+  function remember(url, query, y) {
+    try {
+      sessionStorage.setItem(key, JSON.stringify({path: new URL(url).pathname, query, y}));
+    } catch {}
+  }
+  function consume() {
+    try {
+      const raw = sessionStorage.getItem(key);
+      sessionStorage.removeItem(key);
+      const saved = JSON.parse(raw);
+      if (saved?.path === location.pathname) return saved;
+    } catch {}
+  }
+  function plainClick(e) {
+    return !e.defaultPrevented && e.button === 0 && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey;
+  }
+
+  const back = document.querySelector('article .back');
+  if (back) {
+    const fromList = consume();
+    if (fromList) {
+      try { history.replaceState({...history.state, fromList}, ''); } catch {}
+    }
+    const state = fromList || history.state?.fromList;
+    if (state) {
+      const url = new URL(back.href);
+      if (state.query) url.searchParams.set('q', state.query);
+      back.href = url.href;
+      back.addEventListener('click', e => {
+        if (plainClick(e)) remember(back.href, state.query, state.y);
+      });
+    }
+    return;
+  }
+
+  const list = document.querySelector('#posts');
+  if (!list) return;
+  const query = (params.get('q') || '').trim();
+  const form = document.querySelector('#search');
+  const open = document.querySelector('.open-search');
+  const random = document.querySelector('#random');
+  const input = form.elements.q;
+  input.value = query;
+  open.hidden = random.hidden = false;
+
+  function showSearch(visible) {
+    form.hidden = !visible;
+    open.setAttribute('aria-expanded', String(visible));
+  }
+  showSearch(!!query);
+  open.addEventListener('click', () => {
+    if (query) {
+      input.select();
+    } else {
+      showSearch(form.hidden);
+      if (!form.hidden) input.focus();
+    }
+  });
+  form.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    event.preventDefault();
+    if (query) location.assign('note.html');
+    else { showSearch(false); open.focus(); }
+  });
+
+  const matches = [];
+  for (const link of list.querySelectorAll('.entry')) {
+    const text = [link.textContent, link.querySelector('time').dateTime, link.dataset.keywords].join(' ');
+    link.hidden = !text.toLowerCase().includes(query.toLowerCase());
+    if (!link.hidden) matches.push(link);
+  }
+  random.disabled = !matches.length;
+  document.querySelector('#empty').hidden = !!matches.length;
+  random.addEventListener('click', () => matches[Math.floor(Math.random() * matches.length)]?.click());
+  list.addEventListener('click', e => {
+    const link = e.target.closest('a.entry');
+    if (link && plainClick(e)) remember(link.href, query, window.scrollY);
+  });
+  const saved = consume();
+  if (saved?.query === query) window.scrollTo({top: saved.y, behavior: 'instant'});
 })();

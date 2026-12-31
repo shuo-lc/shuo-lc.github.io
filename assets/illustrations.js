@@ -59,24 +59,6 @@
       <path d="M84 21q7 8 7 20 M94 24q3 5 3 11" fill="none" stroke="#C58D79" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
       </g>
       <circle cx="16" cy="84" r="3" fill="#C7A362"/>`,
-    gallery: `
-      <g transform="rotate(4 56 56)">
-      <rect x="9" y="18" width="94" height="75" rx="7" fill="#767F7E"/>
-      <rect x="15" y="24" width="82" height="63" rx="2" fill="#F1EDE3"/>
-      <rect x="19" y="28" width="74" height="55" rx="1" fill="#D4D4D8"/>
-      <g class="sun-dot">
-      <circle cx="72" cy="44" r="10" fill="#BF978B"/>
-      </g>
-      <path d="M19 64 43 42 85 83H19Z" fill="#576F6C"/>
-      <path d="M32 83 69 56 93 72V83Z" fill="#89A39A"/>
-      <g class="gulls">
-      <path d="M29 39q4-2 8 2 2-6 7-6 M48 36q3-1 5 2 1-4 4-4" fill="none" stroke="#577872" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-      </g>
-      </g>
-      <g class="tape">
-      <path d="M62 8 94 14 90 25 58 19Z" fill="#C7A362"/>
-      </g>
-      <circle cx="9" cy="94" r="2.6" fill="#C58D79"/>`,
     journal: `
       <g transform="rotate(-7 56 56)">
       <rect x="21" y="11" width="71" height="87" rx="8" fill="#576F6C"/>
